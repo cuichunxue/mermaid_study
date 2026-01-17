@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid フロー図マスター講座</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+        font-family: 'Segoe UI', 'Yu Gothic', 'Meiryo', sans-serif;
+        line-height: 1.8;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+    }
+    
+    header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 50px 40px;
+        text-align: center;
+    }
+    
+    header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+    
+    nav {
+        background: #f8f9fa;
+        padding: 20px 40px;
+        border-bottom: 3px solid #667eea;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+    
+    nav a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s;
+    }
+    
+    nav a:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .content {
+        padding: 40px;
+    }
+    
+    section {
+        margin-bottom: 60px;
+    }
+    
+    h2 {
+        color: #667eea;
+        font-size: 2em;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    h3 {
+        color: #764ba2;
+        font-size: 1.5em;
+        margin: 30px 0 15px 0;
+    }
+    
+    .example-box {
+        background: #f8f9fa;
+        border-left: 5px solid #667eea;
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+    
+    .mermaid-container {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin: 20px 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        overflow-x: auto;
+    }
+    
+    .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 0.95em;
+        line-height: 1.6;
+    }
+    
+    .code-block code {
+        color: #f8f8f2;
+    }
+    
+    .tip-box {
+        background: #e8f5e9;
+        border-left: 5px solid #4caf50;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+    
+    .tip-box strong {
+        color: #2e7d32;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .warning-box {
+        background: #fff3e0;
+        border-left: 5px solid #ff9800;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+    
+    .warning-box strong {
+        color: #e65100;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    th {
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        text-align: left;
+    }
+    
+    td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    tr:hover {
+        background: #f5f5f5;
+    }
+    
+    .exercise-box {
+        background: #e3f2fd;
+        border-left: 5px solid #2196f3;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+    
+    .exercise-box strong {
+        color: #1565c0;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+    
+    footer {
+        background: #2d2d2d;
+        color: white;
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .grid-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin: 20px 0;
+    }
+    
+    @media (max-width: 768px) {
+        .grid-2col {
+            grid-template-columns: 1fr;
+        }
+        
+        nav ul {
+            flex-direction: column;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Mermaid フロー図マスター講座</h1>
+            <p>テキストからダイアグラムを生成する最強ツールを習得しよう</p>
+        </header>
+
+```
+    <nav>
+        <ul>
+            <li><a href="#intro">導入</a></li>
+            <li><a href="#basic">基本構文</a></li>
+            <li><a href="#nodes">ノード形状</a></li>
+            <li><a href="#arrows">矢印と接続</a></li>
+            <li><a href="#styling">スタイリング</a></li>
+            <li><a href="#advanced">応用テクニック</a></li>
+            <li><a href="#practical">実践例</a></li>
+        </ul>
+    </nav>
+    
+    <div class="content">
+        <!-- 導入 -->
+        <section id="intro">
+            <h2>📖 Mermaidとは？</h2>
+            <p>Mermaidは、テキストベースの構文を使用してダイアグラムやフローチャートを作成できるJavaScriptライブラリです。Markdownファイル内で直接使用でき、GitHubやNotionなどでもサポートされています。</p>
+            
+            <div class="tip-box">
+                <strong>💡 Mermaidの利点</strong>
+                <ul>
+                    <li>バージョン管理が容易（テキストベース）</li>
+                    <li>コードと一緒にドキュメント化可能</li>
+                    <li>素早く修正・更新できる</li>
+                    <li>一貫性のあるスタイル</li>
+                    <li>多様なダイアグラムタイプに対応</li>
+                </ul>
+            </div>
+            
+            <h3>基本的な使い方</h3>
+            <div class="code-block"><code>```mermaid
+```
+
+graph TD
+A[開始] –> B[処理]
+B –> C[終了]
+
+```</code></div>
+                
+                <div class="mermaid-container">
+                    <div class="mermaid">
+graph TD
+    A[開始] --> B[処理]
+    B --> C[終了]
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 基本構文 -->
+            <section id="basic">
+                <h2>🔤 基本構文</h2>
+                
+                <h3>フロー図の方向指定</h3>
+                <table>
+                    <tr>
+                        <th>構文</th>
+                        <th>方向</th>
+                        <th>説明</th>
+                    </tr>
+                    <tr>
+                        <td><code>graph TD</code> または <code>flowchart TD</code></td>
+                        <td>Top-Down（上から下）</td>
+                        <td>最も一般的な縦方向のフロー</td>
+                    </tr>
+                    <tr>
+                        <td><code>graph LR</code></td>
+                        <td>Left-Right（左から右）</td>
+                        <td>横方向のプロセスフロー</td>
+                    </tr>
+                    <tr>
+                        <td><code>graph BT</code></td>
+                        <td>Bottom-Top（下から上）</td>
+                        <td>階層構造の表現に便利</td>
+                    </tr>
+                    <tr>
+                        <td><code>graph RL</code></td>
+                        <td>Right-Left（右から左）</td>
+                        <td>逆方向のフロー</td>
+                    </tr>
+                </table>
+                
+                <div class="example-box">
+                    <h3>4方向の比較</h3>
+                    <div class="grid-2col">
+                        <div>
+                            <h4>Top-Down (TD)</h4>
+                            <div class="code-block"><code>graph TD
+    A --> B --> C</code></div>
+                            <div class="mermaid-container">
+                                <div class="mermaid">
+graph TD
+    A[開始] --> B[処理] --> C[終了]
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4>Left-Right (LR)</h4>
+                            <div class="code-block"><code>graph LR
+    A --> B --> C</code></div>
+                            <div class="mermaid-container">
+                                <div class="mermaid">
+graph LR
+    A[開始] --> B[処理] --> C[終了]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ノード形状 -->
+            <section id="nodes">
+                <h2>📦 ノード形状のバリエーション</h2>
+                
+                <table>
+                    <tr>
+                        <th>構文</th>
+                        <th>形状</th>
+                        <th>用途</th>
+                    </tr>
+                    <tr>
+                        <td><code>A[テキスト]</code></td>
+                        <td>四角形</td>
+                        <td>通常のプロセス・処理</td>
+                    </tr>
+                    <tr>
+                        <td><code>B(テキスト)</code></td>
+                        <td>角丸四角形</td>
+                        <td>開始・終了ポイント</td>
+                    </tr>
+                    <tr>
+                        <td><code>C([テキスト])</code></td>
+                        <td>スタジアム型</td>
+                        <td>端末処理・サブプロセス</td>
+                    </tr>
+                    <tr>
+                        <td><code>D[[テキスト]]</code></td>
+                        <td>サブルーチン型</td>
+                        <td>定義済みプロセス</td>
+                    </tr>
+                    <tr>
+                        <td><code>E[(テキスト)]</code></td>
+                        <td>円柱形</td>
+                        <td>データベース</td>
+                    </tr>
+                    <tr>
+                        <td><code>F((テキスト))</code></td>
+                        <td>円形</td>
+                        <td>コネクタ・ジャンプ先</td>
+                    </tr>
+                    <tr>
+                        <td><code>G>テキスト]</code></td>
+                        <td>非対称形</td>
+                        <td>フラグ・ラベル</td>
+                    </tr>
+                    <tr>
+                        <td><code>H{テキスト}</code></td>
+                        <td>ひし形</td>
+                        <td>判断・分岐</td>
+                    </tr>
+                    <tr>
+                        <td><code>I{{テキスト}}</code></td>
+                        <td>六角形</td>
+                        <td>準備・初期化</td>
+                    </tr>
+                    <tr>
+                        <td><code>J[/テキスト/]</code></td>
+                        <td>平行四辺形</td>
+                        <td>入力・出力</td>
+                    </tr>
+                    <tr>
+                        <td><code>K[\テキスト\]</code></td>
+                        <td>逆平行四辺形</td>
+                        <td>入力・出力（逆向き）</td>
+                    </tr>
+                    <tr>
+                        <td><code>L[/テキスト\]</code></td>
+                        <td>台形</td>
+                        <td>手作業・マニュアル操作</td>
+                    </tr>
+                    <tr>
+                        <td><code>M[\テキスト/]</code></td>
+                        <td>逆台形</td>
+                        <td>手作業（逆向き）</td>
+                    </tr>
+                </table>
+                
+                <div class="example-box">
+                    <h3>全ノード形状の実例</h3>
+                    <div class="code-block"><code>graph TD
+    A[四角形 - 処理]
+    B(角丸四角形 - 開始/終了)
+    C([スタジアム型])
+    D[[サブルーチン]]
+    E[(データベース)]
+    F((円形))
+    G>非対称形]
+    H{ひし形 - 判断}
+    I{{六角形 - 準備}}
+    J[/平行四辺形 - 入力/]
+    K[\逆平行四辺形\]
+    L[/台形 - 手作業\]
+    M[\逆台形/]</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[四角形 - 処理]
+    B(角丸四角形 - 開始/終了)
+    C([スタジアム型])
+    D[[サブルーチン]]
+    E[(データベース)]
+    F((円形))
+    G>非対称形]
+    H{ひし形 - 判断}
+    I{{六角形 - 準備}}
+    J[/平行四辺形 - 入力/]
+    K[\逆平行四辺形\]
+    L[/台形 - 手作業\]
+    M[\逆台形/]
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 矢印と接続 -->
+            <section id="arrows">
+                <h2>➡️ 矢印と接続のバリエーション</h2>
+                
+                <h3>基本的な矢印</h3>
+                <table>
+                    <tr>
+                        <th>構文</th>
+                        <th>表示</th>
+                        <th>説明</th>
+                    </tr>
+                    <tr>
+                        <td><code>A --> B</code></td>
+                        <td>実線矢印</td>
+                        <td>通常のフロー</td>
+                    </tr>
+                    <tr>
+                        <td><code>A --- B</code></td>
+                        <td>線のみ（矢印なし）</td>
+                        <td>関連性の表現</td>
+                    </tr>
+                    <tr>
+                        <td><code>A -.-> B</code></td>
+                        <td>点線矢印</td>
+                        <td>オプショナルなフロー</td>
+                    </tr>
+                    <tr>
+                        <td><code>A -.- B</code></td>
+                        <td>点線（矢印なし）</td>
+                        <td>弱い関連性</td>
+                    </tr>
+                    <tr>
+                        <td><code>A ==> B</code></td>
+                        <td>太線矢印</td>
+                        <td>重要なフロー</td>
+                    </tr>
+                    <tr>
+                        <td><code>A === B</code></td>
+                        <td>太線（矢印なし）</td>
+                        <td>強い関連性</td>
+                    </tr>
+                </table>
+                
+                <div class="example-box">
+                    <h3>矢印の種類の比較</h3>
+                    <div class="code-block"><code>graph LR
+    A[開始] --> B[実線矢印]
+    C[点C] -.-> D[点線矢印]
+    E[点E] ==> F[太線矢印]
+    G[点G] --- H[線のみ]</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph LR
+    A[開始] --> B[実線矢印]
+    C[点C] -.-> D[点線矢印]
+    E[点E] ==> F[太線矢印]
+    G[点G] --- H[線のみ]
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>ラベル付き矢印</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A[データ入力] -->|検証| B{正常?}
+    B -->|Yes| C[処理実行]
+    B -->|No| D[エラー表示]
+    C --> E[完了]
+    D -.->|再入力| A</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[データ入力] -->|検証| B{正常?}
+    B -->|Yes| C[処理実行]
+    B -->|No| D[エラー表示]
+    C --> E[完了]
+    D -.->|再入力| A
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>長さの調整</h3>
+                <p>矢印の長さは、<code>-</code>や<code>=</code>の数を増やすことで調整できます。</p>
+                <div class="code-block"><code>graph LR
+    A --> B
+    C ---> D
+    E -----> F
+    G ======> H</code></div>
+                
+                <div class="mermaid-container">
+                    <div class="mermaid">
+graph LR
+    A[短] --> B[通常]
+    C[中] ---> D[長め]
+    E[長] -----> F[とても長い]
+                    </div>
+                </div>
+                
+                <h3>複数の接続</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A --> B & C & D
+    B & C & D --> E</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[入力] --> B[処理1] & C[処理2] & D[処理3]
+    B & C & D --> E[統合]
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- スタイリング -->
+            <section id="styling">
+                <h2>🎨 スタイリングとカスタマイズ</h2>
+                
+                <h3>個別ノードのスタイル設定</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A[通常ノード]
+    B[スタイル付きノード]
+    
+    style B fill:#f9f,stroke:#333,stroke-width:4px</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[通常ノード]
+    B[スタイル付きノード]
+    
+    style B fill:#f9f,stroke:#333,stroke-width:4px
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>クラスベースのスタイリング</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A[成功ケース]:::successClass
+    B[警告ケース]:::warningClass
+    C[エラーケース]:::errorClass
+    
+    classDef successClass fill:#90EE90,stroke:#228B22,stroke-width:2px
+    classDef warningClass fill:#FFD700,stroke:#FF8C00,stroke-width:2px
+    classDef errorClass fill:#FF6B6B,stroke:#C0392B,stroke-width:2px</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[成功ケース]:::successClass
+    B[警告ケース]:::warningClass
+    C[エラーケース]:::errorClass
+    
+    classDef successClass fill:#90EE90,stroke:#228B22,stroke-width:2px
+    classDef warningClass fill:#FFD700,stroke:#FF8C00,stroke-width:2px
+    classDef errorClass fill:#FF6B6B,stroke:#C0392B,stroke-width:2px
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>複数ノードへのクラス適用</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A[処理1] --> B[処理2]
+    B --> C[処理3]
+    C --> D[処理4]
+    
+    class A,C processClass
+    class B,D reviewClass
+    
+    classDef processClass fill:#BBF,stroke:#339,stroke-width:2px
+    classDef reviewClass fill:#FBB,stroke:#933,stroke-width:2px</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[処理1] --> B[処理2]
+    B --> C[処理3]
+    C --> D[処理4]
+    
+    class A,C processClass
+    class B,D reviewClass
+    
+    classDef processClass fill:#BBF,stroke:#339,stroke-width:2px
+    classDef reviewClass fill:#FBB,stroke:#933,stroke-width:2px
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 色指定の方法</strong>
+                    <ul>
+                        <li>16進数カラーコード: <code>#FF0000</code></li>
+                        <li>RGB: <code>rgb(255,0,0)</code></li>
+                        <li>色名: <code>red</code>, <code>blue</code>, <code>green</code></li>
+                        <li>透明度付き: <code>rgba(255,0,0,0.5)</code></li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- 応用テクニック -->
+            <section id="advanced">
+                <h2>🚀 応用テクニック</h2>
+                
+                <h3>サブグラフ（グループ化）</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A[開始] --> B[入力]
+    
+    subgraph 処理フェーズ
+        B --> C[検証]
+        C --> D[変換]
+        D --> E[計算]
+    end
+    
+    E --> F[出力]
+    
+    subgraph 保存フェーズ
+        F --> G[DB書込]
+        G --> H[ログ記録]
+    end
+    
+    H --> I[完了]</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A[開始] --> B[入力]
+    
+    subgraph 処理フェーズ
+        B --> C[検証]
+        C --> D[変換]
+        D --> E[計算]
+    end
+    
+    E --> F[出力]
+    
+    subgraph 保存フェーズ
+        F --> G[DB書込]
+        G --> H[ログ記録]
+    end
+    
+    H --> I[完了]
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>特殊文字とエスケープ</h3>
+                <div class="warning-box">
+                    <strong>⚠️ 注意が必要な文字</strong>
+                    <p>以下の文字は特別な意味を持つため、テキスト内で使う場合は引用符で囲む必要があります：</p>
+                    <ul>
+                        <li><code>[ ] ( ) { } # " | ></code></li>
+                        <li>ダブルクォートを使う: <code>A["テキスト(括弧付き)"]</code></li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <div class="code-block"><code>graph LR
+    A["ステップ#1: 準備"]
+    B["ステップ#2: 実行"]
+    C["結果(成功/失敗)"]
+    
+    A --> B --> C</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph LR
+    A["ステップ#1: 準備"]
+    B["ステップ#2: 実行"]
+    C["結果(成功/失敗)"]
+    
+    A --> B --> C
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>改行の使用</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A["複数行の<br/>テキストを<br/>表示する"]
+    B["改行で<br/>見やすく"]
+    
+    A --> B</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A["複数行の<br/>テキストを<br/>表示する"]
+    B["改行で<br/>見やすく"]
+    
+    A --> B
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>リンクとクリックイベント</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph LR
+    A[ドキュメント] --> B[API仕様]
+    
+    click A "https://example.com/docs" "ドキュメントを開く"
+    click B "https://example.com/api" "API仕様を開く"</code></div>
+                    
+                    <p><em>※ セキュリティ上の理由から、一部の環境ではクリックイベントが機能しない場合があります。</em></p>
+                </div>
+            </section>
+            
+            <!-- 実践例 -->
+            <section id="practical">
+                <h2>💼 実践例</h2>
+                
+                <h3>例1: ユーザー登録フロー</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    A([ユーザー登録開始]) --> B[/メールアドレス入力/]
+    B --> C{形式チェック}
+    C -->|OK| D[/パスワード入力/]
+    C -->|NG| B
+    D --> E{強度チェック}
+    E -->|弱い| D
+    E -->|OK| F{{利用規約確認}}
+    F --> G{同意?}
+    G -->|No| H[登録キャンセル]
+    G -->|Yes| I[(DBに保存)]
+    I --> J[確認メール送信]
+    J --> K([登録完了])
+    
+    style A fill:#90EE90,stroke:#228B22
+    style K fill:#90EE90,stroke:#228B22
+    style H fill:#FF6B6B,stroke:#C0392B
+    classDef inputClass fill:#FFE4B5,stroke:#FF8C00
+    class B,D inputClass</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    A([ユーザー登録開始]) --> B[/メールアドレス入力/]
+    B --> C{形式チェック}
+    C -->|OK| D[/パスワード入力/]
+    C -->|NG| B
+    D --> E{強度チェック}
+    E -->|弱い| D
+    E -->|OK| F{{利用規約確認}}
+    F --> G{同意?}
+    G -->|No| H[登録キャンセル]
+    G -->|Yes| I[(DBに保存)]
+    I --> J[確認メール送信]
+    J --> K([登録完了])
+    
+    style A fill:#90EE90,stroke:#228B22
+    style K fill:#90EE90,stroke:#228B22
+    style H fill:#FF6B6B,stroke:#C0392B
+    classDef inputClass fill:#FFE4B5,stroke:#FF8C00
+    class B,D inputClass
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>例2: 製造プロセスフロー</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    Start([製造開始]) --> Plan{{生産計画確認}}
+    
+    subgraph 材料準備
+        Plan --> M1[材料発注]
+        M1 --> M2[入庫検査]
+        M2 --> M3{品質OK?}
+        M3 -->|NG| M4[返品処理]
+        M3 -->|OK| M5[(在庫登録)]
+    end
+    
+    M5 --> Mfg[製造工程]
+    
+    subgraph 品質管理
+        Mfg --> Q1[初期検査]
+        Q1 --> Q2{合格?}
+        Q2 -->|NG| Q3[再加工]
+        Q3 --> Q1
+        Q2 -->|OK| Q4[最終検査]
+        Q4 --> Q5{合格?}
+        Q5 -->|NG| Q6[不良品処理]
+        Q5 -->|OK| Q7[検査記録]
+    end
+    
+    Q7 --> Ship[出荷準備]
+    Ship --> End([完了])
+    
+    style Start fill:#87CEEB,stroke:#4682B4
+    style End fill:#90EE90,stroke:#228B22
+    style M4 fill:#FF6B6B,stroke:#C0392B
+    style Q6 fill:#FF6B6B,stroke:#C0392B
+    classDef qaClass fill:#FFE4B5,stroke:#FF8C00
+    class Q1,Q4,Q7 qaClass</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    Start([製造開始]) --> Plan{{生産計画確認}}
+    
+    subgraph 材料準備
+        Plan --> M1[材料発注]
+        M1 --> M2[入庫検査]
+        M2 --> M3{品質OK?}
+        M3 -->|NG| M4[返品処理]
+        M3 -->|OK| M5[(在庫登録)]
+    end
+    
+    M5 --> Mfg[製造工程]
+    
+    subgraph 品質管理
+        Mfg --> Q1[初期検査]
+        Q1 --> Q2{合格?}
+        Q2 -->|NG| Q3[再加工]
+        Q3 --> Q1
+        Q2 -->|OK| Q4[最終検査]
+        Q4 --> Q5{合格?}
+        Q5 -->|NG| Q6[不良品処理]
+        Q5 -->|OK| Q7[検査記録]
+    end
+    
+    Q7 --> Ship[出荷準備]
+    Ship --> End([完了])
+    
+    style Start fill:#87CEEB,stroke:#4682B4
+    style End fill:#90EE90,stroke:#228B22
+    style M4 fill:#FF6B6B,stroke:#C0392B
+    style Q6 fill:#FF6B6B,stroke:#C0392B
+    classDef qaClass fill:#FFE4B5,stroke:#FF8C00
+    class Q1,Q4,Q7 qaClass
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>例3: データ分析パイプライン</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph LR
+    A[(Raw Data)] --> B[データクレンジング]
+    B --> C{異常値?}
+    C -->|検出| D[異常値処理]
+    D --> E[補完・除外]
+    C -->|正常| F[特徴量抽出]
+    E --> F
+    
+    F --> G{{統計分析}}
+    F --> H{{機械学習}}
+    
+    G --> I[/レポート生成/]
+    H --> J[/予測モデル/]
+    
+    I --> K[(結果DB)]
+    J --> K
+    
+    K --> L>可視化ダッシュボード]
+    
+    style A fill:#E6E6FA,stroke:#9370DB
+    style K fill:#E6E6FA,stroke:#9370DB
+    classDef processClass fill:#B0E0E6,stroke:#4682B4
+    classDef analysisClass fill:#FFE4E1,stroke:#CD5C5C
+    class B,E processClass
+    class G,H analysisClass</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph LR
+    A[(Raw Data)] --> B[データクレンジング]
+    B --> C{異常値?}
+    C -->|検出| D[異常値処理]
+    D --> E[補完・除外]
+    C -->|正常| F[特徴量抽出]
+    E --> F
+    
+    F --> G{{統計分析}}
+    F --> H{{機械学習}}
+    
+    G --> I[/レポート生成/]
+    H --> J[/予測モデル/]
+    
+    I --> K[(結果DB)]
+    J --> K
+    
+    K --> L>可視化ダッシュボード]
+    
+    style A fill:#E6E6FA,stroke:#9370DB
+    style K fill:#E6E6FA,stroke:#9370DB
+    classDef processClass fill:#B0E0E6,stroke:#4682B4
+    classDef analysisClass fill:#FFE4E1,stroke:#CD5C5C
+    class B,E processClass
+    class G,H analysisClass
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>例4: システム障害対応フロー</h3>
+                <div class="example-box">
+                    <div class="code-block"><code>graph TD
+    Alert((アラート検知)) ==> Assess{重要度評価}
+    
+    Assess ==>|Critical| Team1[緊急対応チーム招集]
+    Assess -->|High| Team2[当番エンジニア対応]
+    Assess -.->|Low| Team3[通常対応]
+    
+    Team1 ==> Action1[即時対応開始]
+    Team2 --> Action2[原因調査]
+    Team3 -.-> Action3[後日対応]
+    
+    subgraph 対応プロセス
+        Action1 --> Fix1[緊急修正]
+        Action2 --> Fix2[修正実施]
+        Fix1 & Fix2 --> Test{動作確認}
+        Test -->|NG| Action1
+        Test -->|OK| Deploy[本番適用]
+    end
+    
+    Deploy --> Monitor[/監視継続/]
+    Monitor --> Report[[報告書作成]]
+    Report --> Review{{事後レビュー}}
+    Review --> Improve[再発防止策]
+    
+    Action3 -.-> Backlog[(バックログ)]
+    
+    style Alert fill:#FF6B6B,stroke:#C0392B,stroke-width:4px
+    style Team1 fill:#FF6B6B,stroke:#C0392B
+    style Deploy fill:#90EE90,stroke:#228B22
+    classDef criticalPath fill:#FFD700,stroke:#FF8C00,stroke-width:3px
+    class Action1,Fix1 criticalPath</code></div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TD
+    Alert((アラート検知)) ==> Assess{重要度評価}
+    
+    Assess ==>|Critical| Team1[緊急対応チーム招集]
+    Assess -->|High| Team2[当番エンジニア対応]
+    Assess -.->|Low| Team3[通常対応]
+    
+    Team1 ==> Action1[即時対応開始]
+    Team2 --> Action2[原因調査]
+    Team3 -.-> Action3[後日対応]
+    
+    subgraph 対応プロセス
+        Action1 --> Fix1[緊急修正]
+        Action2 --> Fix2[修正実施]
+        Fix1 & Fix2 --> Test{動作確認}
+        Test -->|NG| Action1
+        Test -->|OK| Deploy[本番適用]
+    end
+    
+    Deploy --> Monitor[/監視継続/]
+    Monitor --> Report[[報告書作成]]
+    Report --> Review{{事後レビュー}}
+    Review --> Improve[再発防止策]
+    
+    Action3 -.-> Backlog[(バックログ)]
+    
+    style Alert fill:#FF6B6B,stroke:#C0392B,stroke-width:4px
+    style Team1 fill:#FF6B6B,stroke:#C0392B
+    style Deploy fill:#90EE90,stroke:#228B22
+    classDef criticalPath fill:#FFD700,stroke:#FF8C00,stroke-width:3px
+    class Action1,Fix1 criticalPath
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 演習問題 -->
+            <section>
+                <h2>📝 練習問題</h2>
+                
+                <div class="exercise-box">
+                    <strong>🎯 演習1: シンプルなフロー図を作成</strong>
+                    <p>以下の要件でフロー図を作成してください：</p>
+                    <ul>
+                        <li>ユーザーがログインする</li>
+                        <li>認証チェック（成功/失敗の分岐）</li>
+                        <li>成功ならダッシュボード表示</li>
+                        <li>失敗ならエラーメッセージ表示</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-box">
+                    <strong>🎯 演習2: スタイリングを活用</strong>
+                    <p>演習1で作成したフロー図に以下のスタイルを適用：</p>
+                    <ul>
+                        <li>開始ノードを青色に</li>
+                        <li>成功パスを緑色に</li>
+                        <li>失敗パスを赤色に</li>
+                        <li>重要な処理を太線の矢印で接続</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-box">
+                    <strong>🎯 演習3: 複雑なフローの作成</strong>
+                    <p>自分の業務プロセスや、よく使うワークフローをMermaidで表現してみましょう：</p>
+                    <ul>
+                        <li>サブグラフを使ってフェーズを分ける</li>
+                        <li>適切なノード形状を選択</li>
+                        <li>色分けで視認性を向上</li>
+                        <li>ラベル付き矢印で状態を説明</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- クイックリファレンス -->
+            <section>
+                <h2>📌 クイックリファレンス</h2>
+                
+                <div class="grid-2col">
+                    <div>
+                        <h3>よく使う構文</h3>
+                        <div class="code-block"><code>graph TD
+A[四角形]
+B(角丸)
+C{ひし形}
+D[(DB)]
+E((円))
+
+A --> B
+B -.-> C
+C ==> D
+D --- E
+
+style A fill:#f9f
+class B myClass
+
+classDef myClass fill:#bbf</code></div>
+                    </div>
+                    
+                    <div>
+                        <h3>トラブルシューティング</h3>
+                        <ul>
+                            <li><strong>図が表示されない</strong><br>→ 構文エラーをチェック（閉じ括弧など）</li>
+                            <li><strong>特殊文字が問題</strong><br>→ ダブルクォートで囲む</li>
+                            <li><strong>ノードIDの重複</strong><br>→ 各ノードに一意のIDを付与</li>
+                            <li><strong>日本語が文字化け</strong><br>→ UTF-8エンコーディングを確認</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 ベストプラクティス</strong>
+                    <ul>
+                        <li>ノードIDは意味のある名前を使う（A, B, Cより、Start, Process, Endなど）</li>
+                        <li>複雑なフローはサブグラフで整理</li>
+                        <li>色は意味を持たせる（成功=緑、エラー=赤など）</li>
+                        <li>矢印のラベルは簡潔に（3〜5語程度）</li>
+                        <li>定期的にバージョン管理システムにコミット</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- リソース -->
+            <section>
+                <h2>🔗 参考リソース</h2>
+                <ul>
+                    <li><a href="https://mermaid.js.org/" target="_blank">Mermaid公式ドキュメント</a></li>
+                    <li><a href="https://mermaid.live/" target="_blank">Mermaid Live Editor（オンラインエディタ）</a></li>
+                    <li><a href="https://github.com/mermaid-js/mermaid" target="_blank">MermaidのGitHubリポジトリ</a></li>
+                </ul>
+                
+                <div class="tip-box">
+                    <strong>💡 オンラインツール</strong>
+                    <p>Mermaid Live Editor (https://mermaid.live/) を使えば、リアルタイムでプレビューしながら編集できます。作成した図はSVGやPNG形式でエクスポート可能です。</p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>&copy; 2026 Mermaid フロー図マスター講座 | 実践的なダイアグラム作成を学ぼう</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">このドキュメントはMermaid.jsを使用して作成されています</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Mermaidの初期化
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+        
+        // スムーススクロール
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
